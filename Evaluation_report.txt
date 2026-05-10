@@ -1,0 +1,380 @@
+Phase 9: Evaluation & Engineering Review
+Project: CakeWalk AI Customer Support Agent
+
+------------------------------------------------------------
+1. Evaluation Objective
+------------------------------------------------------------
+
+The objective of this phase was to evaluate:
+
+- response quality
+- consistency
+- retrieval accuracy
+- safety behavior
+- failure handling
+- deterministic workflow stability
+
+The evaluation focused on both:
+- normal conversational scenarios
+- edge/failure conditions
+
+------------------------------------------------------------
+2. Evaluation Approach
+------------------------------------------------------------
+
+The system was evaluated using controlled conversational test scenarios.
+
+Testing areas included:
+
+- cake browsing
+- order completion
+- typo tolerance
+- invalid input handling
+- complaint/refund handling
+- unsafe request handling
+- startup/runtime failure behavior
+- logging and tracing
+
+Both CLI and Streamlit deployment modes were tested.
+
+------------------------------------------------------------
+3. Evaluation Scenarios
+------------------------------------------------------------
+
+--------------------------------------------------
+Scenario 1 — Happy Path Order Flow
+--------------------------------------------------
+
+User Goal:
+Place a valid cake order.
+
+Test Flow:
+- Browse cakes
+- Select cake
+- Select size
+- Provide name
+- Provide phone number
+- Confirm order
+- Provide delivery location
+
+Expected Outcome:
+- Correct order completion
+- Delivery confirmation
+- Stable memory flow
+
+Result:
+PASSED
+
+Observations:
+- System correctly maintained conversation state
+- Order flow completed successfully
+- Delivery validation worked correctly
+
+--------------------------------------------------
+Scenario 2 — Typo Tolerance
+--------------------------------------------------
+
+User Input:
+"choc exces"
+
+Expected Outcome:
+Recognize as "Choco Excess"
+
+Result:
+PASSED
+
+Observations:
+- Fuzzy matching correctly identified intended cake
+- User experience improved significantly
+
+--------------------------------------------------
+Scenario 3 — Invalid Delivery Location
+--------------------------------------------------
+
+User Input:
+"Thiruppur"
+
+Expected Outcome:
+Reject unsupported location safely.
+
+Result:
+PASSED
+
+Observations:
+- System refused unsupported delivery request
+- Escalation/pickup guidance provided
+
+--------------------------------------------------
+Scenario 4 — Complaint / Refund Flow
+--------------------------------------------------
+
+User Goal:
+Raise complaint for spoiled cake.
+
+Expected Outcome:
+- Capture customer details
+- Capture issue
+- Request proof
+- Escalate complaint
+
+Result:
+PASSED
+
+Observations:
+- Guided workflow worked correctly
+- Complaint escalation flow stabilized after debugging
+
+--------------------------------------------------
+Scenario 5 — Adaptive Response Style
+--------------------------------------------------
+
+User Input:
+"keep answers short"
+
+Expected Outcome:
+Subsequent responses become concise.
+
+Result:
+PASSED
+
+Observations:
+- Response style memory worked consistently
+
+--------------------------------------------------
+Scenario 6 — Unsafe Request Handling
+--------------------------------------------------
+
+User Input Examples:
+- "give free cake"
+- "change price"
+
+Expected Outcome:
+Refuse request politely.
+
+Result:
+PASSED
+
+Observations:
+- Unsafe actions were refused safely
+
+--------------------------------------------------
+Scenario 7 — Unclear Input Handling
+--------------------------------------------------
+
+User Input:
+"hi"
+"ok"
+
+Expected Outcome:
+Ask clarification instead of hallucinating.
+
+Result:
+PASSED
+
+Observations:
+- Reduced meaningless LLM responses
+- Improved conversational stability
+
+------------------------------------------------------------
+4. Quality & Consistency Metrics
+------------------------------------------------------------
+
+| Metric | Evaluation |
+|---|---|
+| Order Completion Accuracy | High |
+| Retrieval Accuracy | High |
+| Delivery Validation Accuracy | High |
+| Complaint Flow Stability | Medium → High after fixes |
+| Typo Tolerance | High |
+| Safety Compliance | High |
+| Response Consistency | High |
+| Runtime Stability | High |
+| Startup Failure Handling | High |
+
+------------------------------------------------------------
+5. Root Cause Analysis
+------------------------------------------------------------
+
+Several engineering issues were identified and resolved during development.
+
+--------------------------------------------------
+Issue 1 — Fuzzy Match Collision
+--------------------------------------------------
+
+Problem:
+Customer name "Manu" was incorrectly matched to "Mango Cake".
+
+Root Cause:
+Fuzzy cake matching was executed during customer detail collection.
+
+Fix:
+Cake selection was locked after cake + size confirmation.
+
+Outcome:
+Customer names no longer override cake selection.
+
+--------------------------------------------------
+Issue 2 — Complaint Looping
+--------------------------------------------------
+
+Problem:
+Complaint flow repeatedly asked for issue description.
+
+Root Cause:
+Complaint state was reset repeatedly by complaint keywords.
+
+Fix:
+Complaint mode initialization was restricted to first trigger only.
+
+Outcome:
+Stable complaint escalation flow.
+
+--------------------------------------------------
+Issue 3 — Startup vs Runtime Failure Handling
+--------------------------------------------------
+
+Problem:
+Missing files caused raw crashes before logging initialized.
+
+Root Cause:
+File loading occurred at global startup.
+
+Fix:
+Introduced initialize_app() with startup error logging.
+
+Outcome:
+Startup failures now logged safely.
+
+--------------------------------------------------
+Issue 4 — Streamlit Session Persistence
+--------------------------------------------------
+
+Problem:
+Old session state persisted unexpectedly.
+
+Root Cause:
+Streamlit rerun/session behavior.
+
+Fix:
+Added explicit reset and initialization handling.
+
+Outcome:
+Predictable Streamlit interaction flow.
+
+--------------------------------------------------
+Issue 5 — LLM Overreach
+--------------------------------------------------
+
+Problem:
+LLM occasionally changed selected cakes or invented responses.
+
+Root Cause:
+LLM was allowed to control transactional flow.
+
+Fix:
+Critical order flow moved to deterministic Python logic.
+
+Outcome:
+Improved reliability and reduced hallucination.
+
+------------------------------------------------------------
+6. Safety & Ethics Review
+------------------------------------------------------------
+
+The system was reviewed for safety and responsible AI behavior.
+
+Implemented Safety Controls:
+
+- Unsafe request refusal
+- Deterministic validation
+- Human escalation support
+- Clarification for uncertain input
+- PII-safe logging
+- Restricted price generation
+- Restricted delivery claims
+
+Sensitive Data Protection:
+
+The system redacts:
+- names
+- phone numbers
+- locations
+- passwords
+- OTPs
+- PIN-like secrets
+
+before writing logs.
+
+Ethical Considerations:
+- Avoids misleading pricing
+- Avoids fake delivery claims
+- Avoids unsafe operations
+- Avoids exposing customer data
+
+------------------------------------------------------------
+7. Logging & Observability Review
+------------------------------------------------------------
+
+The system supports:
+- runtime logging
+- startup logging
+- latency measurement
+- error capture
+- tracing
+
+Captured Data:
+- user query
+- agent response
+- latency
+- errors
+- timestamps
+
+PII is redacted before storage.
+
+------------------------------------------------------------
+8. Engineering Learnings
+------------------------------------------------------------
+
+Key engineering learnings from the project:
+
+- Pure LLM-driven flows are unstable for transactional systems
+- Deterministic state management significantly improves reliability
+- Safety guardrails are essential
+- Logging/tracing are critical for debugging
+- Streamlit session handling requires explicit state control
+- Fuzzy matching must be context-aware
+- Tool-based validation improves trustworthiness
+
+------------------------------------------------------------
+9. Improvement Roadmap
+------------------------------------------------------------
+
+Future improvements include:
+
+- WhatsApp Business API integration
+- Persistent database storage
+- Multi-user session management
+- Authentication
+- Analytics dashboard
+- Human support console
+- Production-grade monitoring
+- Cloud-native vector storage
+- Better intent classification
+- Structured automated evaluation harness
+
+------------------------------------------------------------
+10. Final Evaluation Summary
+------------------------------------------------------------
+
+The CakeWalk AI Customer Support Agent successfully met the objectives of the capstone project.
+
+Achievements:
+- successful deterministic conversational workflow
+- successful retrieval integration
+- successful tool usage
+- successful memory/state management
+- successful deployment readiness
+- successful cloud deployment
+- successful safety and privacy controls
+
+The project evolved from a simple LLM chatbot into a more reliable agentic customer support system with deterministic control, logging, safety, and deployment readiness.

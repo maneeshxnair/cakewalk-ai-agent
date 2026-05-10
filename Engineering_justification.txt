@@ -1,0 +1,375 @@
+Engineering & Product Justification
+Project: CakeWalk AI Customer Support Agent
+
+------------------------------------------------------------
+1. Project Objective
+------------------------------------------------------------
+
+The objective of this project was to design and implement an AI-powered customer support agent for a cake business that could:
+
+- assist customers conversationally
+- handle order workflows
+- support delivery validation
+- support complaint/refund escalation
+- demonstrate agentic AI concepts
+- provide deployment readiness
+
+The system was intentionally designed to balance:
+- conversational flexibility
+- deterministic reliability
+- safety controls
+- deployment practicality
+
+------------------------------------------------------------
+2. Product Thinking
+------------------------------------------------------------
+
+The project was modeled around a realistic small-business customer support workflow similar to a WhatsApp ordering experience.
+
+The selected use case was suitable because it naturally required:
+
+- conversational interaction
+- multi-step workflows
+- memory/state tracking
+- validation logic
+- escalation handling
+- uncertainty management
+
+The workflow also allowed exploration of practical AI engineering concerns such as:
+- hallucination prevention
+- deterministic orchestration
+- logging
+- deployment
+- privacy protection
+
+------------------------------------------------------------
+3. Why a Pure LLM Chatbot Was Not Sufficient
+------------------------------------------------------------
+
+Initial experimentation showed that relying entirely on the LLM for conversational control created several issues:
+
+- inconsistent order flow
+- hallucinated cake names
+- hallucinated prices
+- repeated prompts
+- forgotten conversation state
+- unsafe assumptions
+- unreliable complaint handling
+
+Examples observed during development:
+- customer names being mistaken as cake names
+- wrong cake suggestions
+- repeated confirmation loops
+- invalid delivery confirmations
+
+This demonstrated that transactional systems require stronger deterministic orchestration than a purely generative chatbot.
+
+------------------------------------------------------------
+4. Deterministic State Management
+------------------------------------------------------------
+
+To improve reliability, deterministic Python-controlled state management was introduced.
+
+Tracked state included:
+- selected cake
+- selected size
+- customer name
+- phone number
+- delivery location
+- complaint mode
+- proof availability
+- order confirmation state
+
+This approach ensured:
+- predictable workflow progression
+- reduced hallucinations
+- reduced repeated prompts
+- better conversational stability
+
+Key architectural insight:
+Memory and conversational history are not sufficient by themselves. Explicit derived state is required for reliable task execution.
+
+------------------------------------------------------------
+5. Why Retrieval-Augmented Generation (RAG) Was Used
+------------------------------------------------------------
+
+The project uses Retrieval-Augmented Generation (RAG) to support:
+
+- catalogue browsing
+- contextual cake discovery
+- informational responses
+
+The RAG pipeline uses:
+- HuggingFace embeddings
+- ChromaDB vector storage
+- semantic retrieval
+
+However, retrieval was intentionally restricted from controlling critical transactional decisions.
+
+Critical transactional logic such as:
+- order confirmation
+- delivery validation
+- complaint escalation
+- pricing
+- customer details
+
+was handled deterministically in Python.
+
+This separation reduced hallucination risk significantly.
+
+------------------------------------------------------------
+6. Source-of-Truth Data Design
+------------------------------------------------------------
+
+The project intentionally uses:
+- cake_catalogue.txt
+- serviceable_locations.txt
+
+as source-of-truth files.
+
+Advantages:
+- simple maintainability
+- deterministic validation
+- reduced dependency on LLM memory
+- easy testing/debugging
+- easy deployment
+
+This design also simplified:
+- delivery validation
+- fuzzy matching
+- retrieval grounding
+
+------------------------------------------------------------
+7. Why Fuzzy Matching Was Introduced
+------------------------------------------------------------
+
+Real-world users frequently make:
+- spelling mistakes
+- shorthand requests
+- incomplete inputs
+
+Examples:
+- "choc exces"
+- "500 gm"
+- "Edapaly"
+
+To improve usability, fuzzy matching was implemented for:
+- cake names
+- delivery locations
+- size variations
+
+However, fuzzy matching also introduced engineering challenges.
+
+Example:
+"Manu" was incorrectly matched to "Mango Cake"
+
+This required:
+- context-aware locking
+- deterministic state prioritization
+- controlled fuzzy matching behavior
+
+This became a major engineering learning during development.
+
+------------------------------------------------------------
+8. Tool-Based Architecture
+------------------------------------------------------------
+
+The project uses tool-style deterministic functions for:
+
+- delivery validation
+- refund handling
+- logging
+- redaction
+- startup checks
+
+Reasons:
+- improved trustworthiness
+- reduced hallucinations
+- predictable outputs
+- safer business logic
+
+This hybrid architecture combines:
+- LLM flexibility
+- deterministic engineering control
+
+------------------------------------------------------------
+9. Safety Engineering Decisions
+------------------------------------------------------------
+
+Several explicit safety controls were introduced.
+
+--------------------------------------------------
+9.1 Unsafe Request Refusal
+--------------------------------------------------
+
+The system refuses requests such as:
+- changing prices
+- bypassing restrictions
+- unauthorized modifications
+
+Reason:
+LLMs should not autonomously execute unsafe business operations.
+
+--------------------------------------------------
+9.2 Clarification Handling
+--------------------------------------------------
+
+Unclear user inputs trigger clarification instead of guessing.
+
+Reason:
+Guessing can produce misleading or unsafe behavior.
+
+--------------------------------------------------
+9.3 Human Escalation
+--------------------------------------------------
+
+Complaint/refund scenarios escalate to a human owner.
+
+Reason:
+Certain customer disputes require human judgment and accountability.
+
+--------------------------------------------------
+9.4 PII-Safe Logging
+--------------------------------------------------
+
+Sensitive information is redacted before writing logs.
+
+Protected data includes:
+- names
+- phone numbers
+- locations
+- passwords
+- OTPs
+- PIN-like secrets
+
+Reason:
+Operational logs should not become customer data stores.
+
+------------------------------------------------------------
+10. Logging & Observability Justification
+------------------------------------------------------------
+
+The project includes:
+- startup logging
+- runtime logging
+- latency tracking
+- failure capture
+
+Reasons:
+- debugging support
+- deployment readiness
+- observability
+- engineering traceability
+
+The distinction between:
+- startup failures
+- runtime failures
+
+became an important engineering learning during implementation.
+
+------------------------------------------------------------
+11. Deployment Architecture Decisions
+------------------------------------------------------------
+
+The project was deployed using:
+- Streamlit Community Cloud
+- GitHub integration
+
+Reasons:
+- rapid deployment
+- evaluator accessibility
+- minimal infrastructure complexity
+- easy public sharing
+
+The Streamlit interface was intentionally designed to simulate:
+- WhatsApp-style customer support interaction
+
+This improved:
+- evaluator usability
+- demonstration quality
+- conversational realism
+
+------------------------------------------------------------
+12. Why Streamlit Was Selected
+------------------------------------------------------------
+
+Advantages:
+- fast prototyping
+- conversational UI support
+- easy deployment
+- simple GitHub integration
+- minimal frontend complexity
+
+Tradeoff:
+- limited production-grade session control
+- limited scalability compared to full backend/frontend architecture
+
+------------------------------------------------------------
+13. Engineering Tradeoffs
+------------------------------------------------------------
+
+Several tradeoffs were intentionally made.
+
+| Decision | Tradeoff |
+|---|---|
+| Text files instead of database | Simpler prototype, lower scalability |
+| Streamlit instead of full web stack | Faster deployment, reduced flexibility |
+| Deterministic orchestration | More code complexity, higher reliability |
+| Restricted LLM usage | Reduced creativity, improved safety |
+| Fuzzy matching | Better UX, more edge-case handling |
+
+------------------------------------------------------------
+14. Key Engineering Learnings
+------------------------------------------------------------
+
+Major learnings from the project include:
+
+- transactional AI systems require deterministic orchestration
+- LLMs should not directly control business-critical workflows
+- state management is more important than chat history alone
+- safety guardrails are essential
+- observability and logging matter significantly
+- fuzzy matching must be context-aware
+- deployment introduces new engineering constraints
+- startup failures differ fundamentally from runtime failures
+
+------------------------------------------------------------
+15. Future Product Roadmap
+------------------------------------------------------------
+
+Future improvements may include:
+
+- WhatsApp Business API integration
+- persistent order database
+- multi-user session handling
+- authentication
+- admin dashboard
+- analytics
+- production monitoring
+- human support console
+- cloud-native vector databases
+- structured automated testing framework
+
+------------------------------------------------------------
+16. Final Engineering Summary
+------------------------------------------------------------
+
+The project evolved significantly beyond a simple chatbot implementation.
+
+The final system demonstrates:
+- deterministic orchestration
+- retrieval integration
+- conversational memory
+- tool usage
+- deployment readiness
+- logging and tracing
+- safety engineering
+- cloud deployment
+- privacy-aware observability
+
+The project reflects a transition from:
+"LLM-powered chat"
+to:
+"reliable agentic workflow engineering"
+
+This became the central engineering insight of the capstone implementation.
