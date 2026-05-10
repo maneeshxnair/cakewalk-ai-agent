@@ -1,0 +1,26 @@
+Phase 2: Basic Working Agent
+
+The first version of the CakeWalk assistant was implemented as a simple rule-based Python CLI chatbot.
+
+Capabilities:
+- Accepts customer input from terminal
+- Handles basic keywords such as chocolate, red velvet, delivery, and eggless
+- Returns predefined responses
+- Logs customer messages and agent responses into logs_phase2.txt
+
+Sample interactions:
+1. Customer: price of chocolate cake
+   Agent: We have Chocolate Cake. 1 Kg costs ₹715.
+
+2. Customer: do you have eggless cake
+   Agent: Yes, eggless cakes are available.
+
+Observed limitations:
+1. The agent fails when the customer asks broad questions like “what cake do you have”.
+2. The agent fails for valid catalogue items not hardcoded, such as “what is mango cake price”.
+3. The agent cannot understand natural language variations.
+4. The agent cannot retrieve information from the full cake catalogue.
+5. The agent cannot handle complaints, refunds, or escalation.
+
+Why this version is insufficient:
+This version depends only on keyword matching and predefined responses. It does not understand user intent, cannot use the full cake menu, cannot reason over policies, and cannot provide natural WhatsApp-style responses. Therefore, it is insufficient for real customer support.

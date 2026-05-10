@@ -1,0 +1,47 @@
+Phase 5: Tool Usage
+
+Tools implemented:
+
+1. Delivery Checker Tool
+- Checks if delivery is available for a location
+- Uses predefined serviceable areas
+
+2. Refund Eligibility Tool
+- Determines refund or replacement eligibility
+- Based on issue type (damaged, spoiled later, taste issue)
+
+Tool Routing Logic:
+- Delivery-related queries → Delivery tool
+- Refund/damage queries → Refund tool
+- All other queries → RAG + LLM
+
+Correct Tool Usage Examples:
+
+1. Customer: delivery to kakkanad
+   Agent: Yes, we deliver to Kakkanad.
+
+2. Customer: cake spoiled later, refund
+   Agent: Not eligible for refund.
+
+Incorrect Tool Behavior (Observed):
+
+1. Customer: delivery to kakkanad
+   Agent: Delivery not available
+
+Root Cause:
+- Tool was checking exact string match instead of substring match
+
+Fix Applied:
+- Updated logic to check if serviceable area exists within user input
+
+After Fix:
+- Correct response returned for Kakkanad
+
+Why tools are important:
+- Ensures deterministic and consistent responses
+- Prevents LLM from guessing business policies
+- Allows real-world rule enforcement
+
+Limitation:
+- Current tool routing is rule-based (keyword matching)
+- May fail for complex or ambiguous queries

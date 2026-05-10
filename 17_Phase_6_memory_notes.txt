@@ -1,0 +1,55 @@
+Phase 6: Memory and Context Handling
+
+The CakeWalk assistant was enhanced to support multi-turn conversations using simple memory.
+
+Memory Implementation:
+- A dictionary-based memory was used to store:
+  - cake selection
+  - size
+  - delivery location
+
+Improvement over Phase 5:
+- The agent now retains context across multiple messages.
+- The agent can understand follow-up queries without repeating information.
+- The agent can combine multiple user inputs into a single response.
+
+Example:
+
+Customer: I want a chocolate cake
+Customer: 1kg of Square Shape Chocolate Cake
+Customer: Deliver to Kakkanad
+
+Agent:
+- Identified cake type
+- Identified size
+- Used stored location to check delivery
+
+Observation:
+- The agent behaved more like a real conversation assistant.
+- The agent used memory to reduce repetition and improve flow.
+
+Limitation:
+- Memory is rule-based and stores raw text.
+- It may not correctly extract structured information in all cases.
+- No memory reset logic implemented.
+
+Conclusion:
+Memory improved conversation quality and enabled basic planning across multiple steps.
+
+Advanced Improvement:
+
+Initial memory implementation caused repeated responses and incorrect flow due to over-triggering of memory conditions.
+
+Observed issue:
+- The agent repeated responses after confirmation
+- The agent did not distinguish between confirmation and new queries
+
+Fix implemented:
+- Introduced intent-aware control
+- Added order_confirmed state
+- Created a basic state machine for conversation flow
+
+Result:
+- Stable multi-turn interaction
+- Reduced unnecessary RAG calls
+- Improved user experience

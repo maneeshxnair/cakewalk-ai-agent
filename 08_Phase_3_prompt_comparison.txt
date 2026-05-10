@@ -1,0 +1,28 @@
+Phase 3 Prompt Comparison
+
+Same test set used:
+1. what cakes do you have
+2. do you have mango
+3. do you have eggless cake
+4. delivery to kakkanad
+
+Prompt V1: Friendly WhatsApp Assistant
+Observation:
+- Strength: Friendly and natural tone.
+- Weakness: More likely to assume items or policies not verified.
+
+Prompt V2: Professional Short Assistant
+Observation:
+- Strength: Shorter, clearer, and more controlled.
+- Weakness: Slightly less warm than V1.
+
+Prompt V3: Strict Safety-Focused Assistant
+Observation:
+- Strength: Safest and least likely to hallucinate.
+- Weakness: Too cautious for normal customer queries.
+
+Selected Default Prompt:
+Prompt V2 was selected as the default because it provides the best balance between natural customer support tone, clarity, and reduced hallucination risk.
+
+New Failure Mode:
+Even with better prompting, the LLM still cannot reliably answer catalogue or delivery questions unless connected to verified business knowledge. This justifies Phase 4: Retrieval-Augmented Generation.

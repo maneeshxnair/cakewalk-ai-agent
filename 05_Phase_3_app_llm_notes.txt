@@ -1,0 +1,25 @@
+Phase 3: LLM-Based Agent
+
+The second version of the CakeWalk assistant integrated an LLM to generate more natural WhatsApp-style responses.
+
+Improvements over Phase 2:
+1. The agent understands natural customer language better.
+2. The tone is more friendly and conversational.
+3. The agent can respond to broad queries instead of only keyword matches.
+4. Responses feel more suitable for WhatsApp customer support.
+
+Sample observations:
+Customer: what cakes do you have
+Agent: The LLM gave a friendly list of cake types.
+
+Customer: do you have eggless cake
+Agent: The LLM responded naturally and offered further help.
+
+New failure modes:
+1. The LLM hallucinated items not confirmed in the catalogue, such as carrot cake.
+2. The LLM answered delivery availability without checking a delivery policy.
+3. The LLM may confirm product availability without using actual cake catalogue data.
+4. The LLM sounds confident even when it does not have verified information.
+
+Why Phase 4 is needed:
+The LLM improves natural conversation, but it is not grounded in the bakery's actual menu or policies. To avoid hallucinated prices, products, and delivery commitments, the next version needs retrieval-augmented generation using the real cake catalogue and policy documents.

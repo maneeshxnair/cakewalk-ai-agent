@@ -1,0 +1,30 @@
+Phase 4: Knowledge & Retrieval
+
+The CakeWalk assistant was connected to a small knowledge base created from the bakery menu images.
+
+Knowledge source:
+- cake_catalogue.txt
+
+Retrieval approach:
+- The cake catalogue was loaded as text.
+- Text was split into chunks.
+- Embeddings were created using all-MiniLM-L6-v2.
+- Chroma was used as the local vector store.
+- Customer questions were converted into semantic search queries.
+- Top matching catalogue chunks were retrieved.
+
+Evidence:
+Query tested: price of mango cake
+
+Retrieved results included:
+- Premium Designer Mango Cake - 500g Rs. 400, 1kg Rs. 780
+- Other nearby cake catalogue records
+
+Observation:
+Retrieval worked, but the first retrieval version sometimes returned neighbouring cake records because the text chunks contained multiple cake items together.
+
+Improvement needed:
+Change the catalogue format so that each cake item becomes one separate chunk. This will improve retrieval precision.
+
+Why retrieval is needed:
+The LLM-only version gave natural responses but could hallucinate unavailable cakes or unverified delivery information. Retrieval grounds the answer in actual bakery menu data.

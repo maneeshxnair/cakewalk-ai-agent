@@ -1,0 +1,6 @@
+.env
+.venv/
+agent_logs.txt
+__pycache__/
+*.pyc
+chroma_db/

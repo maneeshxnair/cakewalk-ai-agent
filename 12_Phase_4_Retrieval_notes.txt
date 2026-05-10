@@ -1,0 +1,19 @@
+RAG Agent Test Results:
+
+Test 1:
+Customer: what is mango cake price
+Agent: Returned Premium Designer Mango Cake price.
+Observation: RAG grounded the answer in catalogue data, but retrieval precision needs improvement because regular Mango Cake was not selected first.
+
+Test 2:
+Customer: what cakes do you have
+Agent: Returned available cake names and prices from retrieved catalogue chunks.
+Observation: The answer was grounded in retrieved data instead of hallucinating generic items.
+
+Test 3:
+Customer: do you have carrot cake
+Agent: I will check and confirm.
+Observation: This shows improvement over the LLM-only version because the agent did not invent unavailable cake items.
+
+Conclusion:
+Retrieval reduced hallucination and improved factual grounding. However, chunking strategy needs improvement so each cake item is retrieved independently.

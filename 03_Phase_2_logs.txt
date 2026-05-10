@@ -1,0 +1,16 @@
+Time: 2026-05-03 22:53:27.199983
+Customer: what cake do you have
+Agent: Sorry, I didn’t understand. Please contact the shop.
+--------------------------------------------------
+Time: 2026-05-03 22:53:32.911895
+Customer: chocolate
+Agent: We have Chocolate Cake. 1 Kg costs ₹715.
+--------------------------------------------------
+Time: 2026-05-03 22:53:49.579400
+Customer: what is mango cake price
+Agent: Sorry, I didn’t understand. Please contact the shop.
+--------------------------------------------------
+Time: 2026-05-03 22:53:53.965930
+Customer: delivery to kakkanad
+Agent: We provide home delivery. Charges depend on location.
+--------------------------------------------------

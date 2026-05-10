@@ -1,0 +1,58 @@
+Demo 1 — Happy Path Order
+
+User: I need a cake
+Agent: Shows cake list
+
+User: Choco Excess
+Agent: Shows price details
+
+User: 1kg
+Agent: Asks for name
+
+User: Manu
+Agent: Asks for phone
+
+User: 9876543210
+Agent: Shows price and asks for confirmation
+
+User: yes
+Agent: Confirms order and asks for location
+
+User: Kakkanad
+Agent: Confirms delivery available
+------------------------------------------------------
+Demo 2 — Typo Tolerance
+User: I want choc exces cake
+Agent: Recognizes as "Choco Excess"
+
+User: 1kg
+→ continues flow correctly
+-------------------------------------------------------
+Demo 3 — Invalid Location (Safety Case)
+User: Mango cake
+User: 1kg
+User: Manu
+User: 9876543210
+User: yes
+User: Thiruppur
+
+Agent: Sorry, delivery not available
+-------------------------------------------------------
+Demo 4 — Complaint Flow
+User: I want refund
+Agent: Asks for details
+
+User: Manu
+User: 9876543210
+User: Choco Excess
+User: cake damaged at delivery
+User: I have photo
+
+Agent: Complaint recorded and will be escalated
+------------------------------------------------------
+Demo 5 — Adaptive Behaviour
+User: keep answers short
+Agent: acknowledges
+
+User: what cakes do you have
+Agent: gives shorter response
